@@ -20,6 +20,9 @@
     /* Style cho phần từ khóa hiện dần */
     #keywordDisplay span { display: inline-block; width: 25px; text-align: center; transition: all 0.4s ease; }
     .active-letter { color: #e94560; transform: scale(1.2); }
+
+    /* Footer members style */
+    .member-list { border-top: 1px solid rgba(255,255,255,0.1); margin-top: 3rem; padding-top: 1.5rem; width: 100%; max-width: 2xl; text-align: center; }
   </style>
 </head>
 <body>
@@ -44,6 +47,16 @@
 
     <div id="questionsContainer" class="w-full max-w-2xl space-y-2"></div>
 
+    <footer class="member-list mb-8">
+      <p class="text-xs uppercase tracking-widest text-gray-500 mb-3 font-bold">Thành viên thực hiện</p>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-300">
+        <span class="hover:text-red-400 transition-colors">Bùi Lê Đức Tín</span>
+        <span class="hover:text-red-400 transition-colors">Nguyễn Mai Huy Hoàng</span>
+        <span class="hover:text-red-400 transition-colors">Nguyễn Ngọc Tường Vy 45</span>
+        <span class="hover:text-red-400 transition-colors">Khắc Ngọc Hải</span>
+      </div>
+    </footer>
+
     <div id="winBanner" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-10 rounded-2xl bg-red-600 text-white text-center shadow-2xl z-50 border-4 border-white">
       <h2 class="text-3xl font-bold mb-2">🎉 CHÚC MỪNG! 🎉</h2>
       <p class="text-xl">Từ khóa hàng dọc là: <strong>TIẾN HÓA</strong></p>
@@ -51,17 +64,16 @@
   </div>
 
   <script>
-    // Danh sách ký tự hiển thị tương ứng khi đúng hàng 1->7
     const KEYWORD_FINAL = ["T", "I", "Ế", "N", "H", "Ó", "A"];
 
     const data = [
-      { q: "Dấu vết sinh vật cổ để lại trong các lớp đất đá.", a: "HOATHACH", display: "HÓATHẠCH", kwPos: 3 },      // T
-      { q: "Hiện tượng các quần thể cùng loài nhưng không thể giao phối với nhau (Bài 15).", a: "CACHLI", display: "CÁCHLI", kwPos: 5 }, // I
-      { q: "Học thuyết khẳng định mọi sinh vật cấu tạo từ đơn vị cơ bản là tế bào.", a: "HOCTHUYETTEBAO", display: "HỌCTHUYẾTTẾBÀO", kwPos: 7 }, // E
-      { q: "Loài có sự sai khác amino acid hemoglobin bằng 0 so với người.", a: "TINHTINH", display: "TINHTINH", kwPos: 2 }, // N
-      { q: "Cơ quan thoái hóa ở người chứng minh nguồn gốc động vật.", a: "RUOTTHUA", display: "RUỘTTHỪA", kwPos: 5 },    // H
-      { q: "Cơ quan cùng nguồn gốc nhưng khác chức năng (Vd: tay người, cánh dơi).", a: "COQUANTUONGDONG", display: "CƠQUANTƯƠNGĐỒNG", kwPos: 12 }, // O
-      { q: "Cách xác định tuổi hóa thạch.", a: "DONGVIPHONGXA", display: "ĐỒNGVỊPHÓNGXẠ", kwPos: 12 }      // A
+      { q: "Dấu vết sinh vật cổ để lại trong các lớp đất đá.", a: "HOATHACH", display: "HÓATHẠCH", kwPos: 3 },
+      { q: "Hiện tượng các quần thể cùng loài nhưng không thể giao phối với nhau (Bài 15).", a: "CACHLI", display: "CÁCHLI", kwPos: 5 },
+      { q: "Học thuyết khẳng định mọi sinh vật cấu tạo từ đơn vị cơ bản là tế bào.", a: "HOCTHUYETTEBAO", display: "HỌCTHUYẾTTẾBÀO", kwPos: 7 },
+      { q: "Loài có sự sai khác amino acid hemoglobin bằng 0 so với người.", a: "TINHTINH", display: "TINHTINH", kwPos: 2 },
+      { q: "Cơ quan thoái hóa ở người chứng minh nguồn gốc động vật.", a: "RUOTTHUA", display: "RUỘTTHỪA", kwPos: 5 },
+      { q: "Cơ quan cùng nguồn gốc nhưng khác chức năng (Vd: tay người, cánh dơi).", a: "COQUANTUONGDONG", display: "CƠQUANTƯƠNGĐỒNG", kwPos: 12 },
+      { q: "Cách xác định tuổi hóa thạch.", a: "DONGVIPHONGXA", display: "ĐỒNGVỊPHÓNGXẠ", kwPos: 12 }
     ];
 
     const CENTER_COL = 13; 
@@ -127,7 +139,6 @@
       if (inputStr === data[r].a.replace(/\s/g, "")) {
         if (!solved[r]) {
           solved[r] = true;
-          // Hiệu ứng hiện chữ cái ở thanh tiêu đề
           const spans = document.querySelectorAll('#keywordDisplay span');
           spans[r].innerText = KEYWORD_FINAL[r];
           spans[r].classList.add('active-letter');
